@@ -1,7 +1,7 @@
 # V8 RL 训练日志归档
 
 本文档归档 V8 RL 训练历史详细数据（trial100 / long_v1-v4 / batch_v5-v18）。
-CLAUDE.md 只保留当前活跃训练 + 还在用的知识。
+项目指引 只保留当前活跃训练 + 还在用的知识。
 
 历史背景：v3-v13 数据全部污染（StSRLSolver `e567c65d` 之前 NeowsLament counter
 writeback bug + pre-battle effects missing 让模型学了 1HP exploit）。v14/v14b 已 kill。
