@@ -6,7 +6,7 @@
 #           错误不致命」保证安全，而不是靠总量封顶。
 #
 # 核心循环（永不退出，除非收到停止信号文件 /tmp/v8_iter_STOP）：
-#   - 从队列文件 /tmp/v8_iter_queue.txt（人/Claude 注入）或内置 CONFIGS 轮转取一个 config
+#   - 从队列文件 /tmp/v8_iter_queue.txt（人/编码助手 注入）或内置 CONFIGS 轮转取一个 config
 #   - 从 BEST_CKPT 续训 +TRIAL_EPISODES 局（小步快验），套上 config 旋钮
 #   - 跑完 parse eval，算复合 score = won*1000 + a2*100 + floor_mean
 #   - 改善则采纳（更新 BEST_CKPT/BEST_SCORE，保留该 ckpt），否则丢弃删 ckpt 省盘
@@ -266,7 +266,7 @@ PYEOF
   if [ "$CONFIG_IDX" -eq 0 ]; then
     ROUND=$((ROUND + 1))
     if [ "$ROUND_IMPROVED" -eq 0 ]; then
-      log "round $ROUND 无改善：CLI 旋钮搜索见顶，需代码级策略(奖励/架构)——已标记待 Claude 注入队列（但继续循环，eval 有噪声复跑可能有收获）"
+      log "round $ROUND 无改善：CLI 旋钮搜索见顶，需代码级策略(奖励/架构)——已标记待 编码助手 注入队列（但继续循环，eval 有噪声复跑可能有收获）"
     else
       log "round $ROUND 完成：本轮改善 $ROUND_IMPROVED 次"
     fi

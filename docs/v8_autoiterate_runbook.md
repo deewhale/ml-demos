@@ -158,4 +158,4 @@ git submodule update --init --recursive
 # 验收（应 84/84 全过）
 <repo>/.venv/bin/python tools/test_card_behavior.py
 ```
-> 详细编译/验收口径见 `docs/v8_card_test_set_scheme.md` 和 CLAUDE.md「引擎验收测试台」段。
+> 详细编译/验收口径见 `docs/v8_card_test_set_scheme.md` 和 项目指引「引擎验收测试台」段。

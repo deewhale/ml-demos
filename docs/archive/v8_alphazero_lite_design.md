@@ -95,7 +95,7 @@ State Featurizer（统一效果编码）
       ↓
 v7_regression 10 点不退化 → 30 seed 评估
       ↓
-用户点评台 → preference pairs → Claude API 扩展 → DPO fine-tune
+用户点评台 → preference pairs → LLM API 扩展 → DPO fine-tune
 ```
 
 ---
@@ -404,11 +404,11 @@ V7 已有 `v7_regression.py`（10 决策点）。V8 加入 `neural_eval` 后：
 - 可选填中文点评
 
 **辅：中文点评**
-- 用户写自然语言解释 → Claude API 解析为结构化信号
+- 用户写自然语言解释 → LLM API 解析为结构化信号
 
 ### 9.4 数据扩展（Label Propagation）
 
-- Claude API 读用户偏好对 + 点评
+- LLM API 读用户偏好对 + 点评
 - 扩展到同 state 其他 action 对、相似 state 的 action 对
 - 扩展倍率：1 条原始 → 3-5 条扩展
 - 扩展 pair 降权（loss_weight=0.3）
@@ -461,8 +461,8 @@ V7 已有 `v7_regression.py`（10 决策点）。V8 加入 `neural_eval` 后：
 | 模型学不到 build 逻辑 | 中 | 高 | 补丁 A/B/C（§6.3） |
 | 57 维效果编码对 Ironclad 够用 | 低 | 中 | Ironclad 机制比 Watcher 简单 |
 | pretrain_v6 假 batch bug 传染 v8_trainer | 已确认 | 中 | 从头写真 minibatch |
-| DPO 300 条不够 | 中 | 中 | 先攒到 500-1000 再启动；Claude 扩展加码 |
-| Claude label propagation 错标 | 中 | 低 | 降权 + 抽样复核 |
+| DPO 300 条不够 | 中 | 中 | 先攒到 500-1000 再启动；编码助手 扩展加码 |
+| 编码助手 label propagation 错标 | 中 | 低 | 降权 + 抽样复核 |
 | MPS 推理延迟 | 低 | 中 | 实测。700k 参数 MPS 应 < 10ms/eval |
 | bottled_ai license | 未查 | 中 | Stage A 第一步查 LICENSE |
 

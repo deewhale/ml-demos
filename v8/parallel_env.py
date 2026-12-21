@@ -40,7 +40,7 @@ deck_evaluator pool 策略（phase 1）：
   每次 pickle ~KB，相对 search calls cost 可以忽略。
 
 为什么不用 spawn 之外的 start_method：
-- macOS + MPS 不能 fork（CLAUDE.md / deck_evaluator.py 同款约束）
+- macOS + MPS 不能 fork（项目指引 / deck_evaluator.py 同款约束）
 - 主进程已用 spawn pool；子进程内的 deck_evaluator pool 自然也 spawn
 """
 
